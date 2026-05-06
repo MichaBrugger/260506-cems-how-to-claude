@@ -1,2 +1,4 @@
 .obsidian/
 lecture/
+.DS_Store
+.env
