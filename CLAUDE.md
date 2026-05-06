@@ -13,9 +13,11 @@ Smart but semi-technical (CEMS / business master's). Avoid assuming terminal, gi
 ## Layout
 
 - `README.md` — student-facing entry point.
-- `flow.md` — lecture flow / running order.
-- `tools.md` — curated links to AI tools and resources mentioned in the lecture.
+- `lecture/` — slide-by-slide lecture content (`part-N-slug.md`).
+- `examples/` — worked examples students can reference.
 - `skills/` — example/demo skills used during the lecture.
+- `sources.md` — reference links and further reading.
+- `plugins.md` — recommended plugins / integrations.
 
 Files are plain Markdown. Cross-link with Obsidian-style `[[wikilinks]]` where it improves navigation in the vault view. Top-level files use lowercase kebab-case (`flow.md`, `tools.md`).
 
@@ -23,4 +25,5 @@ Files are plain Markdown. Cross-link with Obsidian-style `[[wikilinks]]` where i
 
 - No build, no tests, no lint — content only.
 - Default branch is `dev`; `main` is the published baseline.
+- To publish: merge `dev` into `main`.
 - Keep prose plain and readable in both Obsidian's reading view and on GitHub.
