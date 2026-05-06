@@ -1,66 +1,31 @@
-# Stage 0: Raw Claude — No Tools, No Context
+# Stage 0: Raw Claude — Just the Model
 
 ## Building block
 
-None. This is the baseline.
+None. This is the baseline: just the model and your prompt.
 
 ## What you do
 
-1. Open Claude in the showcase repo (empty — just a README)
-2. Copy the sample email thread below and paste it into Claude
+1. Open Claude in the showcase repo
+2. Paste in the latest email manually
 3. Say: "Draft a reply to this email"
-4. Copy the reply, go to Gmail, send it manually
-
-## Sample email thread
-
-```
-From: elon@musky.com
-To: andrew@anthropic.com
-Subject: Re: Coffee chat next week?
-
----
-
-On May 1, andrew@anthropic.com wrote:
-> Hey Elon, good to hear from you! Saw your keynote at the AI summit —
-> impressive stuff. Would be great to catch up. Let me know what works
-> on your end.
-
-On May 1, elon@musky.com wrote:
-> Hi Andrew,
->
-> I enjoyed your talk at the Claude event last month. I'm working on
-> an ed-tech project and would love to pick your brain over coffee
-> sometime next week. Are you free Tuesday or Wednesday afternoon?
->
-> Best,
-> Elon
-
----
-
-Latest message:
-
-Hey Andrew,
-
-Great — thanks for getting back to me! Tuesday or Wednesday afternoon
-would be ideal for me. Shall we say somewhere in the city center?
-Let me know what time works best and I'll book a spot.
-
-Cheers,
-Elon
-```
+4. Copy the result out yourself
 
 ## What happens
 
-- Claude writes a polite but generic reply
-- Doesn't know Andrew's tone, schedule, or preferences
-- You had to manually copy-paste the whole thread
-- You have to manually go to Gmail and send it
-- You'd probably rewrite half of it before sending
+- Claude can draft a reply from whatever you pasted
+- The answer is polite, but generic
+- It does not know Andrew's calendar
+- It does not know anything about Elon
+- It cannot read files, check tools, or take follow-up actions
 
 ## The teaching moment
 
-"This is how most of you use Claude today. Copy, paste, rewrite, send. It works, but you're doing all the heavy lifting. The employee showed up on day one with zero onboarding."
+"This is the default way most people use AI today: copy, paste, get text back. Useful, but fragile. The model is smart, but the system around it is empty."
 
-## What's in the branch
+## Vocabulary to introduce here
 
-- `README.md` — that's it. The emptiness is the point.
+- **Model:** the reasoning engine that generates the reply
+- **Context:** the information you put in front of the model
+
+At this stage, the only context is what you pasted by hand.

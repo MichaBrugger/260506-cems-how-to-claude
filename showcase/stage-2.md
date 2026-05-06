@@ -1,67 +1,39 @@
-# Stage 2: Calendar Data — Give Them Another Tool
+# Stage 2: Operational Tools — Let Claude Check and Act
 
 ## Building block
 
-Tools stacking — more data sources = more capability, same employee.
+Tools. Claude can now query systems and take lightweight actions.
 
 ## What you do
 
-1. "Elon asked for Tuesday or Wednesday. Let's give Claude access to the calendar so it can actually check."
-2. Open Claude in the showcase repo (now has `emails/` + `calendar/`)
-3. Say: "Read the latest email thread in the emails folder, check my calendar for next week, and draft a reply suggesting a time that works"
+1. "Now let's give Claude access to the systems around the email."
+2. Open Claude in the showcase repo
+3. Say: "Read the latest email thread in the emails folder, check my calendar for next week, and draft a reply suggesting a time that works."
 
 ## What changes from stage 1
 
-- Claude now cross-references two data sources in one prompt
-- The reply includes a real answer based on actual availability
-- Still generic tone — but the content is actually useful now
+- Claude can now check real availability instead of guessing
+- It can create a Gmail draft instead of only writing text in chat
+- It can create the calendar event and a prep blocker once the meeting is agreed
+- A skill file appears for the first time to encode the workflow
 
 ## What happens
 
-- Claude reads `emails/elon-coffee-chat.md` → sees Elon wants Tuesday or Wednesday afternoon
-- Claude reads `calendar/next-week.md` → sees Tuesday afternoon is blocked, Wednesday has a gap
-- Drafts a reply: "Wednesday unfortunately doesn't work, but I'm free Thursday between 2–4pm"
-- One prompt, two data sources, an actually useful reply
+- Claude reads `emails/elon-coffee-chat.md`
+- Claude checks the `CEMS-Business` calendar
+- It sees Tuesday and Wednesday afternoon are blocked
+- It suggests Thursday afternoon instead
+- It creates a Gmail draft
+- It creates the coffee event and a 30-minute prep blocker
 
 ## The teaching moment
 
-"Each data source is a puzzle piece. The employee now has access to two systems and can cross-reference them. You added one folder and the reply went from 'sounds great, let me check' to 'Wednesday is packed, but Thursday 2–4pm works.' In real life, this is a Calendar MCP — same principle."
+"This is the first real systems moment. Claude is no longer only generating text. It can query a tool, make a decision from real data, and then take the next action in the workflow."
 
-## What's in the branch
+## Vocabulary to introduce here
 
-- `README.md`
-- `emails/elon-coffee-chat.md` — the email thread
-- `calendar/next-week.md` — the week's schedule
+- **Tool:** a capability Claude can use, like checking calendar availability or creating a draft
+- **MCP:** the bridge that makes those tools available inside Claude
+- **Skill:** a reusable playbook that tells Claude how to use the tools well
 
-## The calendar file
-
-`calendar/next-week.md`:
-
-```markdown
-# Calendar — Week of May 11
-
-## Monday
-- 09:00–10:00 — Team standup
-- 14:00–15:30 — Product review
-
-## Tuesday
-- 10:00–11:30 — Board prep meeting
-- 13:00–17:00 — Strategy offsite (city center)
-
-## Wednesday
-- 09:00–09:30 — 1:1 with Lisa
-- 11:00–12:00 — Investor call
-- 14:00–16:00 — Workshop: Q3 planning
-
-## Thursday
-- 10:00–11:00 — Team standup
-- (afternoon free)
-
-## Friday
-- 09:00–12:00 — Deep work block (no meetings)
-- 15:00–16:00 — Weekly wrap-up
-```
-
-## Demo tip
-
-Show the calendar file briefly — "Tuesday afternoon is blocked, Wednesday has a workshop until 4. Let's see if Claude figures that out." The audience should be impressed that it navigates the constraints and suggests Thursday instead of blindly saying yes to Tuesday/Wednesday.
+This is the point where the assistant becomes operational, not just conversational.
